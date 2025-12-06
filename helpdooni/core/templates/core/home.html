@@ -1,0 +1,114 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}هلپدونی - پلتفرم انجام پروژه‌ها{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">🚀 به هلپدونی خوش آمدید</h1>
+            <p class="hero-subtitle">پلتفرم تخصصی ارتباط کارفرما و داوطلب برای انجام پروژه‌ها</p>
+            
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="projectsCount">۰</div>
+                    <div class="stat-label">پروژه فعال</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="volunteersCount">۰</div>
+                    <div class="stat-label">داوطلب</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="solutionsCount">۰</div>
+                    <div class="stat-label">راه‌حل ارائه شده</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="successRate">۱۰۰٪</div>
+                    <div class="stat-label">رضایت‌مندی</div>
+                </div>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="/project/" class="btn-primary btn-large">🔍 مشاهده پروژه‌ها</a>
+                <a href="/project/tasks/create/" class="btn-success btn-large">📝 ثبت پروژه جدید</a>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <div class="time-display">
+                <div class="time-title">⏰ زمان جاری</div>
+                <div class="time-value" id="currentTime"></div>
+                <div class="date-value" id="currentDate"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">✨ چرا هلپدونی؟</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>سریع و آسان</h3>
+                <p>ثبت پروژه در کمتر از ۲ دقیقه و دریافت راه‌حل‌های متنوع</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>امنیت بالا</h3>
+                <p>سیستم پرداخت امن و تضمین کیفیت کار انجام شده</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>جامعه فعال</h3>
+                <p>هزاران داوطلب متخصص در حوزه‌های مختلف</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>تضمین کیفیت</h3>
+                <p>بررسی کیفیت راه‌حل‌ها قبل از تحویل نهایی</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">📋 نحوه کار با هلپدونی</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">۱</div>
+                <h3>ثبت پروژه</h3>
+                <p>کارفرما پروژه خود را با جزئیات ثبت می‌کند</p>
+            </div>
+            <div class="step">
+                <div class="step-number">۲</div>
+                <h3>ارائه راه‌حل</h3>
+                <p>داوطلبان راه‌حل‌های خود را ارائه می‌دهند</p>
+            </div>
+            <div class="step">
+                <div class="step-number">۳</div>
+                <h3>انتخاب بهترین</h3>
+                <p>کارفرما بهترین راه‌حل را انتخاب می‌کند</p>
+            </div>
+            <div class="step">
+                <div class="step-number">۴</div>
+                <h3>تحویل و پرداخت</h3>
+                <p>پروژه تحویل و پرداخت انجام می‌شود</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}هلپدونی - پلتفرم انجام پروژه‌ها{% endblock %}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="پلتفرم ارتباط کارفرما و داوطلب برای انجام پروژه‌ها">
+    <meta name="keywords" content="پروژه, کمک, داوطلب, کارفرما, هلپدونی">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">هلپدونی</span>
+            </a>
+            
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/" class="nav-link active">🏠 خانه</a></li>
+                <li><a href="/project/" class="nav-link">📋 پروژه‌ها</a></li>
+                <li><a href="/project/tasks/create/" class="nav-link">➕ ثبت پروژه</a></li>
+                <li><a href="/about/" class="nav-link">ℹ️ درباره ما</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="/dashboard/" class="nav-link btn-outline">👤 پنل کاربری</a></li>
+                    <li><a href="/logout/" class="nav-link btn-danger">🚪 خروج</a></li>
+                {% else %}
+                    <li><a href="/login/" class="nav-link btn-primary">🔐 ورود</a></li>
+                    <li><a href="/register/" class="nav-link btn-success">📝 ثبت‌نام</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="footer-title">هلپدونی</h3>
+                    <p class="footer-text">
+                        پلتفرم تخصصی ارتباط کارفرما و داوطلب برای انجام پروژه‌های مختلف
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📱</a>
+                        <a href="#" class="social-link">📧</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📸</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">لینک‌های سریع</h3>
+                    <ul class="footer-links">
+                        <li><a href="/project/">پروژه‌های فعال</a></li>
+                        <li><a href="/how-it-works/">نحوه کار</a></li>
+                        <li><a href="/pricing/">تعرفه‌ها</a></li>
+                        <li><a href="/contact/">تماس با ما</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3 class="footer-title">تماس با ما</h3>
+                    <ul class="footer-contact">
+                        <li>📧 info@helpdooni.ir</li>
+                        <li>📞 ۰۲۱-۱۲۳۴۵۶۷۸</li>
+                        <li>📍 تهران، خیابان نمونه</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© ۱۴۰۳ - کلیه حقوق برای هلپدونی محفوظ است.</p>
+                <p class="jalali-date" id="liveDate"></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{% static 'js/base.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
